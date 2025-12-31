@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Una pregunta muy especial</title>
+  <style>
+    body {
+      background-color: #fff0f5;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      overflow-x: hidden;
+    }
+    h1 {
+      color: #c71585;
+      margin-top: 50px;
+    }
+    p {
+      font-size: 20px;
+      color: #333;
+    }
+    img {
+      width: 250px;
+      margin: 15px;
+      border-radius: 15px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+    audio {
+      margin-top: 30px;
+      width: 300px;
+      display: inline-block;
+    }
+    button {
+      background-color: #c71585;
+      color: white;
+      padding: 20px 40px;
+      font-size: 24px;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      margin-top: 30px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Brillo animado en el botón */
+    button::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -75%;
+      width: 50%;
+      height: 100%;
+      background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,255,255,0.6),
+        transparent
+      );
+      animation: brillo 2s infinite;
+    }
+
+    @keyframes brillo {
+      0% { left: -75%; }
+      100% { left: 125%; }
+    }
+
+    /* Mensaje centrado estilo popup */
+    #mensajePropuesta {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 48px;
+      color: #c71585;
+      background-color: #ffe4f1;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 0 15px rgba(0,0,0,0.3);
+      display: none;
+      animation: aparecer 1s ease;
+      z-index: 1000;
+    }
+
+    @keyframes aparecer {
+      from {opacity: 0; transform: translate(-50%, -50%) scale(0.8);}
+      to {opacity: 1; transform: translate(-50%, -50%) scale(1);}
+    }
+
+    /* Corazones flotando */
+    .corazon {
+      position: fixed;
+      bottom: 0;
+      animation: subir 6s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes subir {
+      0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Mi amor, mi vida, mi Nata preciosa🖤</h1>
+  <p>Desde que te conocí, mi vida cambió para siempre.</p>
+  <p>Me enamoré perdidamente de ti, de tus ojos, de tu olor, de tu piel,</p>
+  <p>de todo tu maravilloso ser.</p>
+  <p>Y ya no puedo vivir sin ti, no veo la vida sin ti a mi lado.</p>
+  <p>Te amo eternamente ❤️</p>
+  <p>Por eso hoy quiero hacerte una pregunta especial bb:</p>
+
+  <!-- Fotos -->
+  <img src="foto1.jpeg" alt="Foto 1">
+  <img src="foto2.jpeg" alt="Foto 2">
+  <img src="foto3.jpeg" alt="Foto 3">
+  <img src="foto4.jpeg" alt="Foto 4">
+
+  <!-- Canción con autoplay usando muted -->
+  <audio id="miCancion" controls autoplay muted>
+    <source src="cancion.mp3" type="audio/mpeg">
+    Tu navegador no soporta audio.
+  </audio>
+
+  <!-- Botón de propuesta -->
+  <button onclick="mostrarPropuesta()"> ¡Clic aquí mi vida!</button>
+
+  <!-- Mensaje personalizado centrado -->
+  <div id="mensajePropuesta">
+    ¿Quieres casarte conmigo? 💍💕
+  </div>
+
+  <!-- Contenedor de corazones -->
+  <div id="corazones"></div>
+
+  <script>
+    function mostrarPropuesta() {
+      document.getElementById("mensajePropuesta").style.display = "block";
+    }
+
+    // Activar sonido después de carga
+    const audio = document.getElementById("miCancion");
+    audio.addEventListener("canplaythrough", () => {
+      audio.muted = false;
+      audio.play();
+    });
+
+    // Corazones flotando con color y tamaño aleatorio
+    function crearCorazon() {
+      const corazon = document.createElement("div");
+      corazon.classList.add("corazon");
+      corazon.textContent = "💖";
+
+      // Posición horizontal aleatoria
+      corazon.style.left = Math.random() * 100 + "vw";
+
+      // Velocidad aleatoria
+      corazon.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+      // Color aleatorio: rosado o rojo
+      const colores = ["#c71585", "red"];
+      corazon.style.color = colores[Math.floor(Math.random() * colores.length)];
+
+      // Tamaño aleatorio (20px a 40px)
+      const tamanio = Math.floor(Math.random() * 20) + 20;
+      corazon.style.fontSize = tamanio + "px";
+
+      document.getElementById("corazones").appendChild(corazon);
+
+      setTimeout(() => {
+        corazon.remove();
+      }, 6000);
+    }
+
+    setInterval(crearCorazon, 600);
+  </script>
+
+</body>
+</html>
